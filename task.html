@@ -1,15 +1,139 @@
+<!-- Modify so it won't have more than five task -->
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./task.css">
     <title>Task management app</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'poppins', sans-serif;
+            font-weight: normal;
+            list-style-type: none;
+        }
+
+        html {
+            --fcolor: #000;
+            --bcolor: hsla(249, 100%, 50%, 0);
+        }
+
+        body {
+            height: 100vh;
+            background-color: var(--bcolor);
+            color: var(--fcolor);
+        }
+
+        main {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            max-width: 60%;
+            min-height: 70vh;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-transform: capitalize;
+            font-weight: 700;
+            font-size: 2rem;
+        }
+
+        input {
+            outline: none;
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 2px solid #1a1a1a;
+            background-color: var(--bcolor);
+        }
+
+        button {
+            padding: 10px 25px;
+            cursor: pointer;
+            color: var(--fcolor);
+            text-transform: capitalize;
+            transition: background 0.5s ease;
+        }
+
+        button:hover {
+            background: rgba(65, 65, 69, 0.451);
+        }
+
+        ul li {
+            display: flex;
+            text-transform: capitalize;
+            justify-content: space-between;
+            align-items: center;
+            column-gap: 50px;
+            padding: 10px;
+            border-block-end: 5px solid var(--fcolor);
+        }
+    </style>
 </head>
+
 <body>
-    
+    <main>
+        <section>
+            <h2>To-do application</h2>
+
+            <input type="text" name="text" id="taskInput" placeholder="Enter a task......">
+            <button type="button">Add task</button>
+        </section>
+
+        <section>
+            <h2>Task List</h2>
+            <ul id="taskList">
+                <li class="rem">Task list is currently empty</li>
+            </ul>
+        </section>
+    </main>
 </body>
 <script>
-    
+    const taskInput = document.getElementById('taskInput')
+    const addTaskBtn = document.querySelector('button')
+    const taskList = document.getElementById('taskList')
+    const taskListItem = document.querySelector('.rem')
+
+    addTaskBtn.addEventListener('click', createTask)
+
+    function createTask() {
+        const taskText = taskInput.value.trim()
+
+        if (taskText) {
+            if (taskListItem) {
+                taskListItem.remove()
+            }
+            const li = document.createElement('li')
+            const span = document.createElement('span')
+            const btn = document.createElement('button')
+            span.textContent = taskText
+            btn.textContent = 'delete'
+            taskList.appendChild(li)
+            li.append(span, btn)
+
+            btn.addEventListener('dblclick', deleteTask)
+            taskInput.value = ''
+        }
+
+
+        function deleteTask(e) {
+            if (e.target.tagName === 'BUTTON') {
+                const li = e.target.parentElement
+                li.remove()
+            }
+        }
+    }
 </script>
+
 </html>
